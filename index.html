@@ -144,5 +144,9 @@ renderChars(); renderSaved();
 setInterval(blink,4000);
 </script> <a href="my-videos.html" style="display:block;text-align:center;background:#ff2e88;color:#fff;padding:12px;border-radius:999px;margin:10px;text-decoration:none;font-weight:bold;">🎬 فيديوهاتي - حفظ وتنزيل 💖</a>
 <a href="my-characters.html" style="display:block;text-align:center;background:#a855f7;color:#fff;padding:12px;border-radius:999px;margin:10px;text-decoration:none;font-weight:bold;">🌸 شخصياتي - اصنعي شخصيتك ✨</a>
-</body>
+</body> <script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
 </html>
