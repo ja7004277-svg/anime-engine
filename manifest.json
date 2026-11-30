@@ -1,0 +1,15 @@
+{
+  "name": "محرك الأنمي",
+  "short_name": "أنمي",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#1a0b2e",
+  "theme_color": "#ff2e88",
+  "icons": [
+    {
+      "src": "IMG-20261130-WA0066.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
