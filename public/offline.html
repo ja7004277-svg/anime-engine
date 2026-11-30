@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0F0E17" />
+    <title>عالم الأنمي المتحرك - دون اتصال</title>
+    <style>
+      :root { color-scheme: dark; font-family: Arial, sans-serif; background: #0f0e17; color: #fff0f5; }
+      * { box-sizing: border-box; }
+      body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(circle at 50% 15%, #2a2838, #0f0e17 58%); }
+      main { width: min(100%, 420px); text-align: center; background: #1f1d2b; border: 1px solid #332f44; border-radius: 24px; padding: 32px 24px; box-shadow: 0 20px 70px rgba(0,0,0,.35); }
+      .logo { width: 76px; height: 76px; margin: 0 auto 20px; border-radius: 22px; object-fit: cover; border: 1px solid #ff5c8a; }
+      h1 { margin: 0 0 10px; font-size: 24px; }
+      p { margin: 0; color: #a9a3c2; line-height: 1.8; font-size: 15px; }
+      button { margin-top: 24px; border: 0; border-radius: 14px; padding: 13px 22px; color: #fff; background: #ff5c8a; font: inherit; font-weight: 700; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="logo" src="/assets/images/icon.png" alt="شعار عالم الأنمي المتحرك" />
+      <h1>أنت غير متصل بالإنترنت</h1>
+      <p>لم يتم تحميل هذه الشاشة من قبل. اتصل بالإنترنت مرة واحدة لفتح التطبيق وحفظه على جهازك، ثم ستتمكن من استخدامه دون اتصال.</p>
+      <button type="button" onclick="location.reload()">إعادة المحاولة</button>
+    </main>
+  </body>
+</html>

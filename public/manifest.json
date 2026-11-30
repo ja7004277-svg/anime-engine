@@ -1,0 +1,21 @@
+{
+  "name": "عالم الأنمي المتحرك",
+  "short_name": "عالم الأنمي",
+  "description": "تطبيق عربي لتحريك شخصيات الأنمي والعمل عليها دون اتصال بالإنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0F0E17",
+  "theme_color": "#FF5C8A",
+  "icons": [
+    {
+      "src": "/assets/images/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
