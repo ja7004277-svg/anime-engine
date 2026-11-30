@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فيديوهاتي</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f0a1e;color:#fff;font-family:system-ui;padding:14px}
+h1{font-size:22px} .card{background:#1e1638;padding:12px;border-radius:16px;margin:12px 0}
+video{width:100%;border-radius:16px;background:#000}
+button{padding:10px 14px;border:0;border-radius:999px;font-size:14px;margin:4px}
+.save{background:#ff2e88;color:#fff}.down{background:#2dd15e}.del{background:#333;color:#fff}
+input{width:100%;padding:12px;border-radius:12px;border:0;margin:8px 0}
+a{color:#fff}
+</style>
+</head>
+<body>
+<h1>🎬 فيديوهاتي 🌸</h1>
+<a href="index.html">⬅️ رجوع للتطبيق</a>
+<div class="card">
+<h3>➕ اضيفي فيديو جديد</h3>
+<input type="text" id="vname" placeholder="اسم الفيديو...">
+<input type="file" id="vfile" accept="video/*">
+<button class="save" onclick="saveVideo()">💾 حفظ داخل التطبيق</button>
+<p id="msg"></p>
+</div>
+<h2>💖 مكتبتي المحفوظة</h2>
+<div id="list"></div>
+
+<script>
+let db;
+let req=indexedDB.open("myVideosDB",1);
+req.onupgradeneeded=e=>{e.target.result.createObjectStore("videos",{keyPath:"id",autoIncrement:true})};
+req.onsuccess=e=>{db=e.target.result;showList()};
+function saveVideo(){
+let f=document.getElementById('vfile').files[0];
+let name=document.getElementById('vname').value||(f?f.name:'فيديو');
+if(!f){alert('اختاري فيديو أول');return}
+let tx=db.transaction("videos","readwrite");
+tx.objectStore("videos").add({name:name,blob:f,date:new Date().toLocaleString()});
+tx.oncomplete=()=>{document.getElementById('msg').innerText='✅ اتحفظ داخل التطبيق!';showList()}
+}
+function showList(){
+let tx=db.transaction("videos","readonly");
+let all=tx.objectStore("videos").getAll();
+all.onsuccess=()=>{
+let div=document.getElementById('list');div.innerHTML='';
+if(!all.result.length) div.innerHTML='<p>لسه ما حفظتي أي فيديو</p>';
+all.result.reverse().forEach(v=>{
+let url=URL.createObjectURL(v.blob);
+let d=document.createElement('div');d.className='card';
+d.innerHTML='<h3>'+v.name+'</h3><p>'+v.date+'</p><video controls src="'+url+'"></video><br><button class="down" onclick="downloadVideo('+v.id+')">⬇️ تنزيل في الهاتف</button><button class="del" onclick="delVideo('+v.id+')">🗑️ حذف</button>';
+div.appendChild(d);
+})
+}
+}
+function downloadVideo(id){
+let tx=db.transaction("videos","readonly");
+tx.objectStore("videos").get(id).onsuccess=e=>{
+let v=e.target.result;let a=document.createElement('a');
+a.href=URL.createObjectURL(v.blob);a.download=v.name+'.mp4';a.click();
+}
+}
+function delVideo(id){
+if(!confirm('تحذفي الفيديو ده؟'))return;
+let tx=db.transaction("videos","readwrite");tx.objectStore("videos").delete(id);tx.oncomplete=showList;
+}
+</script>
+</body>
+</html>
