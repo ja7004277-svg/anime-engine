@@ -2,221 +2,73 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#7c3aed"> <link rel="manifest" href="manifest.json">
-<title>عالم الأنمي المتحرك</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شخصيتي</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui,Tahoma}
-body{margin:0;background:#0f0a1e;color:#fff;padding-bottom:80px}
-header{background:linear-gradient(90deg,#7c3aed,#ec4899,#f59e0b);padding:16px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:22px}
-header p{margin:4px 0 0;opacity:.9;font-size:13px}
-.screen{display:none;padding:14px;max-width:520px;margin:auto}
-.screen.active{display:block}
-.card{background:#1e1638;border:1px solid #ffffff22;border-radius:20px;padding:16px;margin-bottom:12px}
-button{border:0;border-radius:999px;padding:12px 16px;font-weight:800;cursor:pointer;background:#ec4899;color:#fff;width:100%;margin-top:8px;font-size:15px}
-button.secondary{background:#ffffff22}
-button.small{width:auto;padding:8px 14px;font-size:13px}
-input,select{width:100%;padding:12px;border-radius:12px;border:0;margin-top:8px;background:#fff;color:#111}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.char{font-size:48px;background:#2d215e;border-radius:16px;padding:14px;text-align:center;cursor:pointer;border:3px solid transparent}
-.char.selected{border-color:#ec4899;background:#4c1d95}
-.stage{background:linear-gradient(180deg,#312e81,#0f0a1e);border-radius:20px;padding:10px;text-align:center;position:relative;overflow:hidden;min-height:340px}
-#avatar{font-size:140px;transition:transform .1s;display:inline-block;line-height:1}
-#eyes{font-size:22px;margin-top:-10px}
-.controls{display:flex;gap:8px;flex-wrap:wrap}
-.controls button{width:auto;flex:1}
-nav{position:fixed;bottom:0;left:0;right:0;background:#1e1638;display:flex;justify-content:space-around;padding:8px 0;border-top:1px solid #ffffff22;z-index:20}
-nav button{background:transparent;font-size:12px;padding:6px}
-nav button.active{color:#f9a8d4}
-video{width:100%;border-radius:16px;background:#000}
-img.preview{width:100%;border-radius:16px;max-height:300px;object-fit:cover}
-.switch{display:flex;justify-content:space-between;align-items:center}
+  body{margin:0;background:#0f0f1a;color:white;text-align:center;font-family:system-ui;overflow:hidden}
+  #stage{height:75vh;display:flex;align-items:center;justify-content:center}
+  #avatarImg{height:70vh;object-fit:contain;transition:transform .08s}
+  #cam{width:130px;height:95px;object-fit:cover;border-radius:12px;border:2px solid #444}
+  button{padding:14px 22px;border:none;border-radius:25px;font-size:16px;font-weight:bold;margin:5px;cursor:pointer}
+  #trackBtn{background:#a855f7;color:white}
+  #vtubeBtn{background:#7c3aed;color:white;position:fixed;top:10px;left:10px;z-index:10001}
+  .hidden{display:none!important}
+  @keyframes breathe{0%,100%{scale:1}50%{scale:1.015}}
+  .breathe{animation:breathe 3s infinite}
 </style>
 </head>
-<body> 
+<body>
+<h1 id="top">✨ شخصيتي ✨</h1>
+<div id="stage"><img id="avatarImg" class="breathe" src="character.png"></div>
+<video id="cam" autoplay muted playsinline></video><br>
+<button id="trackBtn">📷 تتبع وجهي</button>
+<button id="vtubeBtn">شخصيتي</button>
+<p id="status">اضغطي تتبع وجهي</p>
 
-<header><h1>🌸 عالم الأنمي المتحرك 🌸</h1><p>تطبيقك الخاص للأنمي - يعمل بدون انترنت</p></header>
-
-<!-- الرئيسية -->
-<div id="home" class="screen active">
-<div class="card"><h3>أهلا بيك في عالمك ✨</h3><p>اختاري شخصيتك، شغلي الكاميرا، وخلي شخصيتك تتحرك معاك زي VTube Studio.</p><button onclick="show('chars')">🎭 اختيار الشخصية</button><button class="secondary" onclick="show('live')">📷 تشغيل الكاميرا الحية</button></div>
-<div class="card"><h3>شخصيتك الحالية</h3><div style="font-size:70px;text-align:center" id="homeAvatar">👧</div><p style="text-align:center" id="homeName">لولو - شخصية افتراضية</p><p style="text-align:center;font-size:13px;opacity:.8">عدد الشخصيات المحفوظة: <b id="count">1</b></p></div>
-<div class="card"><h3>⚡ ميزات سريعة</h3><div class="controls"><button class="small" onclick="show('import')">🖼️ استيراد صورة</button><button class="small" onclick="show('settings')">⚙️ الإعدادات</button><button class="small" onclick="show('help')">❓ المساعدة</button></div></div>
-</div>
-
-<!-- اختيار الشخصية -->
-<div id="chars" class="screen">
-<div class="card"><h3>🎭 اختيار الشخصية</h3><p>اضغطي على أي شخصية لتجربيها</p><div class="grid" id="charGrid"></div>
-<input id="newName" placeholder="اكتبي اسم الشخصية هنا... مثال: لولو"><button onclick="saveCurrent()">💾 حفظ الشخصية في الهاتف</button><p id="saveMsg" style="color:#86efac"></p></div>
-<div class="card"><h3>💾 شخصياتي المحفوظة</h3><div id="savedList"></div><button class="secondary" onclick="clearSaved()">🗑️ مسح الكل</button></div>
-</div>
-
-<!-- استيراد -->
-<div id="import" class="screen">
-<div class="card"><h3>🖼️ استيراد صورة من الهاتف</h3><p>اختاري صورة شخصية أنمي من جوالك، وحتظهر هنا وتقدري تستخدميها كشخصيتك.</p><input type="file" accept="image/*" onchange="loadImage(event)"><img id="imgPreview" class="preview" style="display:none"><button onclick="useImported()" id="useBtn" style="display:none">✅ استخدام هذه الصورة كشخصيتي</button></div>
-</div>
-
-<!-- الكاميرا الحية -->
-<div id="live" class="screen">
-<div class="card"><h3>📷 الاستوديو الحي</h3><p>حركي تلفونك أو المس الشاشة، الشخصية حتتبعك. افتحي الميكروفون والفم حيفتح مع صوتك.</p>
-<div class="stage" id="stage" ontouchmove="follow(event)" onmousemove="follow(event)">
-<div id="avatar">👧</div><div id="eyes">👀</div><p id="mouth">😐</p><p id="liveName">لولو</p>
-</div>
-<div class="controls"><button onclick="startCam()">📷 تشغيل الكاميرا</button><button class="secondary" onclick="startMic()">🎤 تشغيل الصوت</button></div>
-<video id="cam" autoplay playsinline style="display:none"></video>
-<div class="controls"><button class="small" onclick="blink()">😉 رمشة</button><button class="small" onclick="happy()">😊 سعيدة</button><button class="small" onclick="sad()">😢 حزينة</button><button class="small" onclick="angry()">😡 غاضبة</button></div>
-<p style="font-size:12px;opacity:.8">نصيحة: حركي اصبعك على المسرح، العيون حتتبعك.</p>
-</div>
-</div>
-
-<!-- الإعدادات -->
-<div id="settings" class="screen">
-<div class="card"><h3>⚙️ الإعدادات</h3>
-<label>اسم التطبيق</label><input id="appName" value="عالم الأنمي المتحرك">
-<label>حجم الشخصية</label><select id="size" onchange="applySettings()"><option value="110">صغيرة</option><option value="140" selected>متوسطة</option><option value="180">كبيرة</option></select>
-<label>لغة لوحة المفاتيح</label><select><option>العربية</option><option>English</option><option>العربية + English</option></select>
-<div class="switch"><span>الوضع الليلي</span><input type="checkbox" checked style="width:auto"></div>
-<div class="switch"><span>حفظ تلقائي</span><input type="checkbox" checked style="width:auto"></div>
-<button onclick="saveSettings()">💾 حفظ الإعدادات</button><p id="setMsg" style="color:#86efac"></p></div>
-<div class="card"><h3>📱 معلومات التطبيق</h3><p>الاسم: عالم الأنمي المتحرك<br>النسخة: 1.0<br>يعمل بدون انترنت: نعم ✅<br>يحتاج تسجيل دخول: لا ❌<br>الحفظ: على الهاتف فقط</p></div>
-</div>
-
-<!-- المساعدة -->
-<div id="help" class="screen">
-<div class="card"><h3>❓ المساعدة بالعربية</h3>
-<p><b>1. كيف اختار شخصية؟</b><br>امشي لشاشة اختيار الشخصية واضغطي على الشخصية.</p>
-<p><b>2. كيف استورد صورة؟</b><br>امشي لشاشة استيراد واختاري صورة من جوالك.</p>
-<p><b>3. الكاميرا ما اشتغلت؟</b><br>تأكدي انك سمحتي للتطبيق بالوصول للكاميرا، وجربي تاني.</p>
-<p><b>4. هل التطبيق بيحتاج نت؟</b><br>لا، بعد التثبيت بيشتغل بدون نت تماما.</p>
-<p><b>5. وين بتتحفظ شخصياتي؟</b><br>في ذاكرة هاتفك فقط، وما بتترسل لأي مكان.</p>
-<p><b>6. خطأ في الحفظ؟</b><br>امسحي بعض الصور من الهاتف وحاولي تاني، أو امسحي الشخصيات القديمة.</p>
-<button onclick="show('home')">🏠 رجوع للرئيسية</button></div>
-</div>
-
-<nav>
-<button onclick="show('home')" id="n-home" class="active">🏠<br>الرئيسية</button>
-<button onclick="show('chars')" id="n-chars">🎭<br>الشخصيات</button>
-<button onclick="show('import')" id="n-import">🖼️<br>استيراد</button>
-<button onclick="show('live')" id="n-live">📷<br>حي</button>
-<button onclick="show('settings')" id="n-settings">⚙️<br>إعدادات</button>
-</nav>
-
-<script>
-let chars=['👧','👦','🧚','🦸','🐱','🦊','🐰','👽','🧑‍🎤','👸','🧙','🤖'];
-let current='👧', currentName='لولو';
-let saved=JSON.parse(localStorage.getItem('anime_chars')||'[]');
-function show(id){
- document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- let n=document.getElementById('n-'+id); if(n) n.classList.add('active');
- renderSaved();
-}
-function renderChars(){
- document.getElementById('charGrid').innerHTML=chars.map(c=>`<div class="char ${c===current?'selected':''}" onclick="pick('${c}')">${c}</div>`).join('');
-}
-function pick(c){current=c; document.getElementById('avatar').innerText=c; document.getElementById('homeAvatar').innerText=c; renderChars();}
-function saveCurrent(){
- currentName=document.getElementById('newName').value||currentName;
- saved.push({name:currentName,char:current}); localStorage.setItem('anime_chars',JSON.stringify(saved));
- document.getElementById('homeName').innerText=currentName; document.getElementById('liveName').innerText=currentName;
- document.getElementById('saveMsg').innerText='تم الحفظ بنجاح ✅ : '+currentName; renderSaved();
-}
-function renderSaved(){
- document.getElementById('count').innerText=saved.length+1;
- document.getElementById('savedList').innerHTML=saved.length?saved.map((s,i)=>`<p>${s.char} ${s.name} <button class="small" onclick="loadSaved(${i})">استخدام</button></p>`).join(''):'<p>لا توجد شخصيات محفوظة بعد.</p>';
-}
-function loadSaved(i){current=saved[i].char; currentName=saved[i].name; pick(current); document.getElementById('homeName').innerText=currentName; document.getElementById('liveName').innerText=currentName; show('live');}
-function clearSaved(){saved=[];localStorage.removeItem('anime_chars');renderSaved();}
-function loadImage(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=()=>{let img=document.getElementById('imgPreview'); img.src=r.result; img.style.display='block'; document.getElementById('useBtn').style.display='block'; localStorage.setItem('anime_imported',r.result);}; r.readAsDataURL(f);}
-function useImported(){let d=localStorage.getItem('anime_imported'); if(d){document.getElementById('avatar').innerHTML=`<img src="${d}" style="width:140px;height:140px;border-radius:50%;object-fit:cover">`; alert('تم استخدام صورتك كشخصية ✅'); show('live');}}
-function follow(e){let x=0; if(e.touches) x=e.touches[0].clientX; else x=e.clientX; let move=(x/window.innerWidth-0.5)*40; document.getElementById('avatar').style.transform=`translateX(${move}px) rotate(${move/3}deg)`; document.getElementById('eyes').style.transform=`translateX(${move/2}px)`;}
-function blink(){document.getElementById('eyes').innerText='😌'; setTimeout(()=>document.getElementById('eyes').innerText='👀',300);}
-function happy(){document.getElementById('mouth').innerText='😊'; document.getElementById('avatar').style.transform='scale(1.1)'; setTimeout(()=>document.getElementById('avatar').style.transform='scale(1)',400);}
-function sad(){document.getElementById('mouth').innerText='😢';}
-function angry(){document.getElementById('mouth').innerText='😡';}
-async function startCam(){try{let s=await navigator.mediaDevices.getUserMedia({video:true}); let v=document.getElementById('cam'); v.srcObject=s; v.style.display='block'; alert('الكاميرا اشتغلت ✅');}catch(e){alert('خطأ: لم يتم السماح بالكاميرا. اسمحي بالكاميرا من إعدادات المتصفح وحاولي تاني.');}}
-async function startMic(){try{let s=await navigator.mediaDevices.getUserMedia({audio:true}); let ctx=new AudioContext(); let src=ctx.createMediaStreamSource(s); let an=ctx.createAnalyser(); src.connect(an); let d=new Uint8Array(an.frequencyBinCount); setInterval(()=>{an.getByteFrequencyData(d); let v=d.reduce((a,b)=>a+b)/d.length; document.getElementById('mouth').innerText=v>20?'😮':'😐';},100); alert('الميكروفون اشتغل ✅ اتكلمي والفم حيتحرك');}catch(e){alert('خطأ: لم يتم السماح بالميكروفون.');}}
-function applySettings(){document.getElementById('avatar').style.fontSize=document.getElementById('size').value+'px';}
-function saveSettings(){localStorage.setItem('anime_settings',document.getElementById('appName').value); document.getElementById('setMsg').innerText='تم حفظ الإعدادات ✅';}
-renderChars(); renderSaved();
-setInterval(blink,4000);
-</script> <a href="my-videos.html" style="display:block;text-align:center;background:#ff2e88;color:#fff;padding:12px;border-radius:999px;margin:10px;text-decoration:none;font-weight:bold;">🎬 فيديوهاتي - حفظ وتنزيل 💖</a>
-<a href="my-characters.html" style="display:block;text-align:center;background:#a855f7;color:#fff;padding:12px;border-radius:999px;margin:10px;text-decoration:none;font-weight:bold;">🌸 شخصياتي - اصنعي شخصيتك ✨</a> <video id="cam2" autoplay playsinline style="display:none"></video>
-<button id="trackBtn" style="position:fixed;top:10px;left:10px;z-index:10001;padding:10px 14px;border-radius:20px;background:#ec4899;color:white;border:none;font-weight:bold">📷 تتبع وجهي</button>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
 <script>
-let trackBtn = document.getElementById('trackBtn');
-trackBtn.onclick = async () => {
-  let video = document.getElementById('cam');
-  video.style.cssText = "position:fixed;top:10px;right:10px;width:110px;height:80px;object-fit:cover;border-radius:15px;border:3px solid #ec4899;z-index:10000;display:block";
-  let stream = await navigator.mediaDevices.getUserMedia({video:true});
-  video.srcObject = stream;
-  trackBtn.textContent = "✅ شغال - حركي راسك";
-  let faceMesh = new FaceMesh({locateFile: (f) => `https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${f}`});
-  faceMesh.setOptions({maxNumFaces:1, refineLandmarks:true, minDetectionConfidence:0.5});
-  let lastBlink = 0;
-  faceMesh.onResults((res) => {
-    if(!res.multiFaceLandmarks || !res.multiFaceLandmarks.length) return;
-    let lm = res.multiFaceLandmarks[0];
-    let nose = lm[1];
-    let dx = (nose.x - 0.5) * 100;
-    let dy = (nose.y - 0.5) * 100;
-    // هنا الصح: نحرك avatar
-    let avatar = document.getElementById('avatar');
-    if(avatar) avatar.style.transform = `translate(${dx}px, ${dy}px)`;
-    // الرمش - نحرك العيون
-    let eyeOpen = Math.abs(lm[159].y - lm[145].y) * 100;
-    let now = Date.now();
-    if(eyeOpen < 0.8 && now - lastBlink > 800){ lastBlink = now; try{ blink(); }catch(e){} }
-    // الفم - نكبر الشخصية لما تفتحي فمك
-    let mouthOpen = Math.abs(lm[13].y - lm[14].y) * 300;
-    let eyes = document.getElementById('eyes');
-    if(eyes) eyes.style.transform = `scaleY(${Math.max(0.3, mouthOpen)})`;
-  });
-  let camera = new Camera(video, { onFrame: async () => { await faceMesh.send({image: video}); }, width: 640, height: 480 });
-  camera.start();
+let avatar=document.getElementById('avatarImg');
+let video=document.getElementById('cam');
+let smoothX=0, smoothY=0, smoothR=0;
+document.getElementById('trackBtn').onclick=async()=>{
+  try{
+    let s=await navigator.mediaDevices.getUserMedia({video:true});
+    video.srcObject=s;
+    document.getElementById('status').textContent="شغال! حركي راسك يمين يسار، غمزي، اتكلمي";
+    const fm=new FaceMesh({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${f}`});
+    fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:0.5,minTrackingConfidence:0.5});
+    fm.onResults(res=>{
+      if(!res.multiFaceLandmarks?.length) return;
+      let lm=res.multiFaceLandmarks[0];
+      let nose=lm[1];
+      // حركة اقوى واوضح
+      let targetX=(nose.x-0.5)*180; // يمين يسار
+      let targetY=(nose.y-0.5)*120; // فوق تحت
+      let tilt=(lm[33].y-lm[263].y)*400; // ميلان
+      // تنعيم عشان ما ترجف
+      smoothX=smoothX*0.7+targetX*0.3;
+      smoothY=smoothY*0.7+targetY*0.3;
+      smoothR=smoothR*0.7+tilt*0.3;
+      // عيون
+      let l=Math.abs(lm[159].y-lm[145].y);
+      let r=Math.abs(lm[386].y-lm[374].y);
+      let scaleY=1;
+      if(l<0.008 && r<0.008) scaleY=0.85; // مغمضة
+      else if(l<0.008 || r<0.008) scaleY=0.92; // غمزة
+      // خشم - لما تتكلمي بتنط
+      let mouth=Math.abs(lm[13].y-lm[14].y);
+      let scaleX=1+mouth*10;
+      let bounce=mouth>0.02 ? Math.sin(Date.now()/60)*6 : 0;
+      avatar.style.transform=`translate(${smoothX}px, ${smoothY+bounce}px) rotate(${smoothR}deg) scale(${scaleX}, ${scaleY})`;
+    });
+    new Camera(video,{onFrame:async()=>{await fm.send({image:video})},width:640,height:480}).start();
+  }catch(e){alert("اسمحي للكاميرا - ولازم تفتحي الموقع من https");}
+};
+let m=false;
+document.getElementById('vtubeBtn').onclick=()=>{
+  if(!m){m=true;document.body.style.background="black";document.getElementById('top').classList.add('hidden');document.getElementById('trackBtn').classList.add('hidden');document.getElementById('status').classList.add('hidden');avatar.style.cssText="position:fixed!important;left:50%!important;top:55%!important;height:88vh!important;z-index:9999!important";video.style.cssText="position:fixed;top:10px;right:10px;width:80px;height:60px;border-radius:10px;border:2px solid white;z-index:10000";document.getElementById('vtubeBtn').textContent="❌ خروج";} else location.reload();
 };
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
-<script>
-let trackBtn = document.getElementById('trackBtn');
-trackBtn.onclick = async () => {
-  let video = document.getElementById('cam2');
-  let stream = await navigator.mediaDevices.getUserMedia({video:true});
-  video.srcObject = stream;
-  trackBtn.textContent = "شغال... حركي وشك 😍";
-  let faceMesh = new FaceMesh({locateFile: (f) => `https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${f}`});
-  faceMesh.setOptions({maxNumFaces:1, refineLandmarks:true, minDetectionConfidence:0.5});
-  let lastBlink = 0;
-  faceMesh.onResults((res) => {
-    if(!res.multiFaceLandmarks || !res.multiFaceLandmarks.length) return;
-    let lm = res.multiFaceLandmarks[0];
-    let nose = lm[1];
-    let dx = (nose.x - 0.5) * 80;
-    let dy = (nose.y - 0.5) * 80;
-    // نحرك كل الشخصية
-    let charEl = document.getElementById('preview') || document.querySelector('.character') || document.getElementById('character');
-    if(charEl) charEl.style.transform = `translate(${dx}px, ${dy}px)`;
-    // الرمش - ننادي دالة blink() الموجودة عندك أصلاً
-    let eyeOpen = Math.abs(lm[159].y - lm[145].y) * 100;
-    let now = Date.now();
-    if(eyeOpen < 0.8 && now - lastBlink > 800){ lastBlink = now; try{ blink(); }catch(e){} }
-    // الفم - نفتح الفم
-    let mouthOpen = Math.abs(lm[13].y - lm[14].y) * 300;
-    let mouthEl = document.getElementById('mouth') || document.querySelector('.mouth');
-    if(mouthEl) mouthEl.style.transform = `scaleY(${Math.max(0.3, mouthOpen)})`;
-  });
-  let camera = new Camera(video, { onFrame: async () => { await faceMesh.send({image: video}); }, width: 640, height: 480 });
-  camera.start();
-};
-</script>
-</body> <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
-}
-</script>
+</body>
 </html>
