@@ -1,4 +1,4 @@
-const CACHE = 'anime-v1';
+const CACHE = let CACHE = 'v2';
 const FILES = ['./', './index.html', './manifest.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
