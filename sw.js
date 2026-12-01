@@ -1,5 +1,5 @@
-const CACHE = let CACHE = 'v2';
-const FILES = ['./', './index.html', './manifest.json'];
+const CACHE = 'v2';
+const FILES = ['./', './index.html', './manifest.json', './IMG-20261130-WA0066.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
 });
