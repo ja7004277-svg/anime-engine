@@ -143,7 +143,43 @@ function saveSettings(){localStorage.setItem('anime_settings',document.getElemen
 renderChars(); renderSaved();
 setInterval(blink,4000);
 </script> <a href="my-videos.html" style="display:block;text-align:center;background:#ff2e88;color:#fff;padding:12px;border-radius:999px;margin:10px;text-decoration:none;font-weight:bold;">🎬 فيديوهاتي - حفظ وتنزيل 💖</a>
-<a href="my-characters.html" style="display:block;text-align:center;background:#a855f7;color:#fff;padding:12px;border-radius:999px;margin:10px;text-decoration:none;font-weight:bold;">🌸 شخصياتي - اصنعي شخصيتك ✨</a>
+<a href="my-characters.html" style="display:block;text-align:center;background:#a855f7;color:#fff;padding:12px;border-radius:999px;margin:10px;text-decoration:none;font-weight:bold;">🌸 شخصياتي - اصنعي شخصيتك ✨</a> <video id="cam2" autoplay playsinline style="display:none"></video>
+<button id="trackBtn" style="position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:999;padding:12px 20px;border-radius:20px;background:#ec4899;color:white;border:none;font-weight:bold">📷 تتبع وجهي</button>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<script>
+let trackBtn = document.getElementById('trackBtn');
+trackBtn.onclick = async () => {
+  let video = document.getElementById('cam2');
+  let stream = await navigator.mediaDevices.getUserMedia({video:true});
+  video.srcObject = stream;
+  trackBtn.textContent = "شغال... حركي وشك 😍";
+  let faceMesh = new FaceMesh({locateFile: (f) => `https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${f}`});
+  faceMesh.setOptions({maxNumFaces:1, refineLandmarks:true, minDetectionConfidence:0.5});
+  let lastBlink = 0;
+  faceMesh.onResults((res) => {
+    if(!res.multiFaceLandmarks || !res.multiFaceLandmarks.length) return;
+    let lm = res.multiFaceLandmarks[0];
+    let nose = lm[1];
+    let dx = (nose.x - 0.5) * 80;
+    let dy = (nose.y - 0.5) * 80;
+    // نحرك كل الشخصية
+    let charEl = document.getElementById('preview') || document.querySelector('.character') || document.getElementById('character');
+    if(charEl) charEl.style.transform = `translate(${dx}px, ${dy}px)`;
+    // الرمش - ننادي دالة blink() الموجودة عندك أصلاً
+    let eyeOpen = Math.abs(lm[159].y - lm[145].y) * 100;
+    let now = Date.now();
+    if(eyeOpen < 0.8 && now - lastBlink > 800){ lastBlink = now; try{ blink(); }catch(e){} }
+    // الفم - نفتح الفم
+    let mouthOpen = Math.abs(lm[13].y - lm[14].y) * 300;
+    let mouthEl = document.getElementById('mouth') || document.querySelector('.mouth');
+    if(mouthEl) mouthEl.style.transform = `scaleY(${Math.max(0.3, mouthOpen)})`;
+  });
+  let camera = new Camera(video, { onFrame: async () => { await faceMesh.send({image: video}); }, width: 640, height: 480 });
+  camera.start();
+};
+</script>
 </body> <script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
